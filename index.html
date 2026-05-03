@@ -1,198 +1,223 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goodtimes Party - Anos 80</title>
+    <title>MG DJ Som e Luz | Transformando Eventos em Memórias</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; }
-        .hero-bg { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #831843 100%); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050505; color: #ffffff; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .text-gradient { background: linear-gradient(to right, #60a5fa, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-gradient-radial { background: radial-gradient(circle at center, #1e3a8a 0%, #050505 70%); }
+        .hover-card:hover { transform: translateY(-10px); border-color: #60a5fa; box-shadow: 0 20px 40px -15px rgba(96, 165, 252, 0.3); }
+        .pulse-whatsapp { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
     </style>
 </head>
-<body class="min-h-screen pb-12">
+<body class="overflow-x-hidden">
 
-    <script>
-        // 1. COLE A URL DO SEU SCRIPT AQUI (após publicar como App da Web)
-        const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzPxKG4T-xgZ5McqlUJA8TjMNYobc2J3O605-qVyhFGSo9hwgg3uwlwp5Cc3idaJUrBbA/exec"; 
-        const TOTAL_TICKETS = 50;
-        const PIX_KEY = "pix@manoelgoncalves.com.br";
-    </script>
-
-    <!-- Hero -->
-    <div class="hero-bg h-64 md:h-80 flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
-        <div class="relative z-10">
-            <h1 class="text-5xl md:text-7xl font-black italic tracking-tighter mb-2">GOODTIMES <span class="text-pink-500">PARTY</span></h1>
-            <p class="text-lg md:text-xl font-medium text-purple-200 uppercase tracking-widest">As melhores musica dos anos 80!</p>
-        </div>
-    </div>
-
-    <main class="max-w-xl mx-auto px-4 -mt-12 relative z-20">
-        <!-- Status e Preço -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div class="md:col-span-2 bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-2xl">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Ingressos Online</span>
-                    <span id="counter" class="text-3xl font-black text-indigo-400">--</span>
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i class="fas fa-music text-white"></i>
                 </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                    <div id="progress" class="h-full bg-indigo-500 transition-all duration-1000" style="width: 100%"></div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tighter uppercase leading-none">MG <span class="text-blue-500">DJ</span></h1>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Som e Luz</p>
                 </div>
             </div>
-            <div class="bg-pink-600 rounded-3xl p-6 flex flex-col items-center justify-center shadow-xl">
-                <p class="text-[10px] font-black uppercase text-pink-200">Antecipado</p>
-                <p class="text-3xl font-black">R$ 10</p>
+            <div class="hidden md:flex gap-8 text-sm font-semibold uppercase tracking-wider">
+                <a href="#inicio" class="hover:text-blue-400 transition">Início</a>
+                <a href="#servicos" class="hover:text-blue-400 transition">Serviços</a>
+                <a href="#galeria" class="hover:text-blue-400 transition">Vídeos</a>
+                <a href="#contato" class="px-5 py-2 bg-white text-black rounded-full hover:bg-blue-500 hover:text-white transition">Orçamento</a>
             </div>
         </div>
+    </nav>
 
-        <!-- Formulário -->
-        <div id="form-container" class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-2xl">
-            <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
-                <div class="w-1.5 h-6 bg-pink-500 rounded-full"></div>
-                Seus Dados
-            </h3>
-
-            <form id="ticket-form" class="space-y-5">
-                <div class="space-y-4">
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Nome Completo</label>
-                        <input required type="text" id="nome" class="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 px-4 outline-none focus:border-indigo-500 text-white">
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">WhatsApp</label>
-                            <input required type="tel" id="whatsapp" placeholder="55..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 px-4 text-white">
-                        </div>
-                        <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">E-mail</label>
-                            <input required type="email" id="email" class="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 px-4 text-white">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-6 mt-6 border-t border-slate-800 space-y-6">
-                    <!-- Pix Box -->
-                    <div class="bg-slate-950 border border-indigo-500/30 rounded-2xl p-5">
-                        <p class="text-indigo-400 font-bold mb-3 flex items-center gap-2">
-                            <i data-lucide="qr-code" class="w-5 h-5"></i> Pagamento Pix
-                        </p>
-                        <div class="text-sm space-y-1 text-slate-300">
-                            <p><strong>Valor:</strong> R$ 10,00</p>
-                            <p><strong>Nome:</strong> Manoel Omar Barbosa Gonçalves</p>
-                            <p class="text-xs mt-3 text-slate-500 uppercase font-bold">Chave E-mail:</p>
-                            <div class="flex gap-2 mt-1">
-                                <code class="flex-1 bg-slate-900 p-3 rounded-xl text-indigo-300 font-mono text-xs break-all" id="pix-key">pix@manoelgoncalves.com.br</code>
-                                <button type="button" onclick="copyPix()" class="bg-indigo-600 p-3 rounded-xl hover:bg-indigo-500"><i data-lucide="copy" class="w-5 h-5"></i></button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Upload -->
-                    <div class="space-y-3">
-                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Anexar Comprovante</label>
-                        <p class="text-[11px] text-amber-500 font-bold leading-tight">A confirmação do ingresso somente acontece após o envio do comprovante.</p>
-                        <label for="comprovante" class="flex flex-col items-center justify-center w-full h-32 bg-slate-950 border-2 border-dashed border-slate-800 rounded-3xl cursor-pointer hover:bg-slate-900/50 transition-all">
-                            <div id="upload-ui" class="flex flex-col items-center">
-                                <i data-lucide="image" class="w-8 h-8 text-slate-600 mb-2"></i>
-                                <span class="text-sm text-slate-500">Selecionar imagem do comprovante</span>
-                            </div>
-                            <div id="file-ready" class="hidden flex items-center gap-2 text-emerald-400">
-                                <i data-lucide="check-circle" class="w-6 h-6"></i>
-                                <span class="font-bold text-sm">Comprovante anexado!</span>
-                            </div>
-                            <input id="comprovante" type="file" accept="image/*" class="hidden" required onchange="onFileSelected(this)">
-                        </label>
-                    </div>
-                </div>
-
-                <button type="submit" id="btn-submit" disabled class="w-full py-5 rounded-2xl font-black text-lg bg-indigo-600 shadow-lg shadow-indigo-600/20 opacity-50 cursor-not-allowed transition-all uppercase tracking-widest">
-                    Finalizar Compra
-                </button>
-            </form>
-        </div>
-
-        <!-- Sucesso -->
-        <div id="success-ui" class="hidden bg-slate-900 border border-emerald-500/30 rounded-3xl p-10 text-center shadow-2xl">
-            <div class="w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
-                <i data-lucide="check" class="w-12 h-12 text-white"></i>
-            </div>
-            <h2 class="text-3xl font-bold text-white mb-3">Recebido!</h2>
-            <p class="text-slate-400 leading-relaxed mb-8">
-                Sua reserva está sendo analisada pela nossa inteligência artificial. <br>
-                <strong>Você receberá a confirmação no seu WhatsApp em poucos minutos!</strong>
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-radial opacity-40"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <span class="inline-block px-4 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-widest mb-6">
+                Desde 1999 • DJ Manoel Gonçalves
+            </span>
+            <h2 class="text-5xl md:text-8xl font-extrabold mb-8 leading-none tracking-tighter">
+                Sua festa merece um <br><span class="text-gradient italic">show inesquecível.</span>
+            </h2>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12">
+                Experiência de mais de 25 anos em rádio e eventos. Transformamos seu Casamento, 15 Anos ou Formatura em um momento único com som e luz profissionais.
             </p>
-            <button onclick="location.reload()" class="bg-slate-800 text-slate-300 py-3 px-8 rounded-2xl font-bold">Fazer nova reserva</button>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contato" class="px-10 py-5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-lg transition shadow-xl shadow-blue-600/20">
+                    Solicitar Orçamento
+                </a>
+                <a href="https://wa.me/5555996550205" target="_blank" class="px-10 py-5 glass hover:bg-white/10 text-white rounded-2xl font-bold text-lg transition">
+                    <i class="fab fa-whatsapp mr-2"></i>Chamar no Whats
+                </a>
+            </div>
         </div>
-    </main>
+    </section>
 
-    <script>
-        lucide.createIcons();
-        let fileBase64 = "";
+    <!-- Serviços -->
+    <section id="servicos" class="py-24 bg-[#080808]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">O que oferecemos</h2>
+                <p class="text-gray-500">Tecnologia de ponta e talento para garantir o sucesso do seu evento.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl hover-card transition duration-300">
+                    <div class="w-14 h-14 bg-blue-500/10 text-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-compact-disc text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">DJ Profissional</h4>
+                    <p class="text-gray-400 text-sm">Trilha sonora personalizada e técnica de mixagem que mantém a energia da pista lá no alto.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl hover-card transition duration-300">
+                    <div class="w-14 h-14 bg-purple-500/10 text-purple-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-lightbulb text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Iluminação</h4>
+                    <p class="text-gray-400 text-sm">Projetos de iluminação cênica e de pista, transformando o ambiente em um verdadeiro espetáculo.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl hover-card transition duration-300">
+                    <div class="w-14 h-14 bg-blue-500/10 text-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tv text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Telão e Projeção</h4>
+                    <p class="text-gray-400 text-sm">Ideal para homenagens, retrospectivas e transmissão simultânea da festa em alta definição.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        async function refreshStatus() {
-            try {
-                const res = await fetch(`${GOOGLE_SHEETS_URL}?action=status`);
-                const data = await res.json();
-                document.getElementById('counter').innerText = data.remaining;
-                document.getElementById('progress').style.width = (data.remaining / TOTAL_TICKETS * 100) + "%";
-            } catch(e) { document.getElementById('counter').innerText = TOTAL_TICKETS; }
-        }
+    <!-- Galeria de Vídeos -->
+    <section id="galeria" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">MG Som e Luz em Ação</h2>
+                <p class="text-gray-400 italic">Confira registros reais da nossa estrutura e animação nos eventos.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Video demonstrativo de cerimonial -->
+                <div class="glass p-4 rounded-3xl lg:col-span-2">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/PDhlyUPCx4g" title="Demonstrativo de Cerimonial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p class="font-bold px-2 text-blue-400">Cerimonial e Protocolos</p>
+                    <p class="px-2 text-xs text-gray-500 italic">Condução profissional para momentos solenes e emocionantes.</p>
+                </div>
 
-        function onFileSelected(input) {
-            const file = input.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    fileBase64 = e.target.result.split(',')[1];
-                    document.getElementById('upload-ui').classList.add('hidden');
-                    document.getElementById('file-ready').classList.remove('hidden');
-                    const btn = document.getElementById('btn-submit');
-                    btn.disabled = false;
-                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
-                };
-                reader.readAsDataURL(file);
-            }
-        }
+                <!-- Video 1 -->
+                <div class="glass p-4 rounded-3xl">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/xvUjxyaONRY" title="Vídeo 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p class="font-bold px-2 text-blue-400">Animação Total</p>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="glass p-4 rounded-3xl">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/FuTRfZEB9rQ" title="Vídeo 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p class="font-bold px-2 text-blue-400">Pista de Dança</p>
+                </div>
 
-        function copyPix() {
-            const text = document.getElementById('pix-key').innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                alert("Chave Pix copiada!");
-            });
-        }
+                <!-- Video 3 -->
+                <div class="glass p-4 rounded-3xl">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/CfQALadziYk" title="Vídeo 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p class="font-bold px-2 text-blue-400">15 Anos & Formaturas</p>
+                </div>
 
-        document.getElementById('ticket-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('btn-submit');
-            btn.disabled = true;
-            btn.innerText = "PROCESSANDO...";
+                <!-- Video 4 -->
+                <div class="glass p-4 rounded-3xl">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/ktZP3-Nkh4o" title="Vídeo 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p class="font-bold px-2 text-blue-400">Estrutura Profissional</p>
+                </div>
+            </div>
 
-            const payload = {
-                nome: document.getElementById('nome').value,
-                whatsapp: document.getElementById('whatsapp').value,
-                email: document.getElementById('email').value,
-                file: fileBase64,
-                fileName: document.getElementById('comprovante').files[0].name
-            };
+            <div class="mt-12 text-center">
+                <a href="https://www.youtube.com/@mgdjsomeluz" target="_blank" class="inline-flex items-center gap-2 px-8 py-3 glass hover:bg-red-600/20 text-white rounded-xl transition font-semibold">
+                    <i class="fab fa-youtube text-red-600"></i> Ver Canal Completo no YouTube
+                </a>
+            </div>
+        </div>
+    </section>
 
-            try {
-                await fetch(GOOGLE_SHEETS_URL, { 
-                    method: 'POST', 
-                    body: JSON.stringify(payload),
-                    mode: 'no-cors' 
-                });
-                document.getElementById('form-container').classList.add('hidden');
-                document.getElementById('success-ui').classList.remove('hidden');
-            } catch(err) {
-                alert("Erro ao enviar. Tente novamente.");
-                btn.disabled = false;
-                btn.innerText = "Finalizar Compra";
-            }
-        });
+    <!-- Contato -->
+    <section id="contato" class="py-24 relative overflow-hidden bg-white/5">
+        <div class="max-w-5xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-extrabold mb-6 italic">Vamos fazer sua <span class="text-blue-500">festa?</span></h2>
+                <p class="text-gray-400 mb-8 text-lg">Datas limitadas para 2026. Entre em contato agora para garantir a MG Som e Luz no seu grande dia.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4">
+                        <a href="https://wa.me/5555996550205" target="_blank" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">WhatsApp</p>
+                                <p class="font-bold text-lg">(55) 99655-0205</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.instagram.com/mgdjsomeluz" target="_blank" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center text-blue-500 group-hover:bg-pink-600 group-hover:text-white transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Instagram</p>
+                                <p class="font-bold text-lg">@mgdjsomeluz</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass p-8 rounded-3xl border-white/20">
+                <form class="space-y-4">
+                    <input type="text" placeholder="Seu Nome" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-blue-500 transition">
+                    <input type="text" placeholder="Data do Evento" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-blue-500 transition">
+                    <textarea rows="4" placeholder="Fale um pouco sobre o que você precisa..." class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-blue-500 transition"></textarea>
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-xl shadow-xl transition transform active:scale-95">
+                        Pedir Orçamento
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-        refreshStatus();
-    </script>
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 text-center">
+        <div class="flex justify-center gap-6 mb-6">
+            <a href="https://www.instagram.com/mgdjsomeluz" target="_blank" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@mgdjsomeluz" target="_blank" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="text-gray-500 text-xs">
+            © 2026 MG DJ Som e Luz - Manoel Gonçalves. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/5555996550205" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-2xl z-[60] pulse-whatsapp transition hover:scale-110">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
 </body>
 </html>
